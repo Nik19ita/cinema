@@ -46,6 +46,16 @@ a,
 button {
   cursor: pointer;
   text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-purple;
+    outline-offset: 4px;
+  }
 }
 
 input:-webkit-autofill,

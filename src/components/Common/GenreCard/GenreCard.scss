@@ -1,16 +1,25 @@
 .genre-card {
   display: flex;
-  align-items: end;
+  flex-direction: column;
+  justify-content: flex-end;
   width: $width-1440;
   height: 304px;
   border: none;
   border-radius: 24px;
-  background-repeat: no-repeat;
   background-color: $color-grey-4;
   overflow: hidden;
   box-shadow: 0px 0px 80px 0px #ffffff54;
 
+  &__image {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    object-position: left top;
+  }
+
   &__name {
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -32,36 +41,4 @@
     outline: none;
     transform: scale(1);
   }
-}
-
-.drama {
-  background-image: url("../../../assets/img/genres/drama.png");
-}
-
-.comedy {
-  background-image: url("../../../assets/img/genres/comedy.png");
-}
-
-.crime {
-  background-image: url("../../../assets/img/genres/crime.png");
-}
-
-.family {
-  background-image: url("../../../assets/img/genres/family.png");
-}
-
-.history {
-  background-image: url("../../../assets/img/genres/history.png");
-}
-
-.thriller {
-  background-image: url("../../../assets/img/genres/thriller.png");
-}
-
-.fantasy {
-  background-image: url("../../../assets/img/genres/fantasy.png");
-}
-
-.action {
-  background-image: url("../../../assets/img/genres/action.png");
 }

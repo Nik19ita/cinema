@@ -19,10 +19,17 @@
 
   &__rights {
     @include footer-text;
+    position: relative;
     padding-left: 30px;
-    background-image: url("../../assets/rights.svg");
-    background-repeat: no-repeat;
     color: $color-white-07;
+  }
+
+  &__rights-icon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 24px;
+    height: 24px;
   }
 
   &__right-block {

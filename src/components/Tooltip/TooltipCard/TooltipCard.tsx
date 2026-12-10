@@ -1,6 +1,7 @@
 import { FC } from "react";
 import { Link } from "react-router-dom";
 import { IFilm } from "../../../type/Film";
+import ImageWithFallback from "../../Common/ImageWithFallback/ImageWithFallback";
 import RaitingBlock from "../../Common/RaitingBlock/RaitingBlock";
 import "./TooltipCard.scss";
 
@@ -16,10 +17,10 @@ const TooltipCard: FC<ITooltipComponentProps> = ({ film }) => {
       key={`tooltip-card-${id}`}
       to={`movie/${id}`}
     >
-      <img
+      <ImageWithFallback
         className="tooltip-card__img"
-        src={`${posterUrl}`}
-        alt="обложка"
+        src={posterUrl}
+        alt={film.title}
         loading="lazy"
       />
 

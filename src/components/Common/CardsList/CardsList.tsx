@@ -26,6 +26,7 @@ const CardsList: FC<ICardListProps> = ({
             return (
               <CardFilm
                 url={film.posterUrl}
+                title={film.title}
                 key={`${listName}${index}`}
                 index={numberFilm && index}
                 id={film.id}

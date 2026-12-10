@@ -34,7 +34,7 @@ const Player: FC<IPlayer> = ({ openPlayer, closePlayer, videoId, title }) => {
               <ReactPlayer
                 width="100%"
                 height="100%"
-                url={`<src="https://www.youtube.com/embed/${videoId}`}
+                url={`https://www.youtube.com/watch?v=${videoId}`}
                 config={{
                   playerVars: {
                     autoplay: 1,

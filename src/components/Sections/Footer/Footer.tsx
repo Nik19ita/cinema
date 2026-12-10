@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import rightsIcon from "../../../assets/img/rights.svg";
 import OK from "../../../assets/img/ok.svg?react";
 import TELEGRAMM from "../../../assets/img/telegram.svg?react";
 import VK from "../../../assets/img/vk.svg?react";
@@ -10,7 +11,10 @@ const Footer = () => {
     <footer className="footer">
       <div>
         <span className="footer__LLC">LLC «Мультимедиа Визион»</span>
-        <span className="footer__rights">Все права защищены </span>
+        <span className="footer__rights">
+          <img className="footer__rights-icon" src={rightsIcon} alt="" />
+          Все права защищены
+        </span>
       </div>
 
       <div className="footer__right-block">

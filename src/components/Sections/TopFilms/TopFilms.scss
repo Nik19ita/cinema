@@ -1,5 +1,10 @@
 .top-films {
   padding: 40px 80px 120px;
+  color: $color-white;
+
+  [role="alert"] p {
+    margin-bottom: 16px;
+  }
 
   &__h2 {
     margin-bottom: 64px;

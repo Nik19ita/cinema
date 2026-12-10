@@ -7,7 +7,7 @@ const useQueryTopFilms = () =>
     {
       queryFn: getTopFilms,
       queryKey: ["get-top-films"],
-      refetchOnMount: false,
+      retry: 1,
     },
     queryClient,
   );
