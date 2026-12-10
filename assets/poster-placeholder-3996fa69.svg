@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="336" viewBox="0 0 224 336" fill="none">
+  <defs>
+    <linearGradient id="surface" x1="0" y1="0" x2="224" y2="336" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#35304F"/>
+      <stop offset="1" stop-color="#17181F"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#surface)" d="M0 0h224v336H0z"/>
+  <circle cx="112" cy="144" r="47" stroke="#A99CDF" stroke-opacity=".16"/>
+  <g stroke="#B6A8EC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="82" y="116" width="60" height="54" rx="6"/>
+    <path d="M94 116v54m36-54v54m-48-42h12m-12 14h12m-12 14h12m36-28h12m-12 14h12m-12 14h12"/>
+    <path d="m106 134 14 9-14 9z"/>
+  </g>
+  <text x="112" y="218" fill="#D2CCE6" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">Нет изображения</text>
+</svg>

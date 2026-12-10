@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="680" viewBox="0 0 1440 680" fill="none">
+  <defs>
+    <linearGradient id="surface" x1="0" y1="340" x2="1440" y2="340" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0E1018"/>
+      <stop offset=".48" stop-color="#18182B"/>
+      <stop offset="1" stop-color="#35274F"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(1110 300) rotate(90) scale(400 470)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8870CF" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#8870CF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#surface)" d="M0 0h1440v680H0z"/>
+  <path fill="url(#glow)" d="M0 0h1440v680H0z"/>
+  <g stroke="#B6A8EC" transform="translate(1110 300)">
+    <circle r="210" stroke-opacity=".06"/>
+    <circle r="160" stroke-opacity=".1"/>
+    <g transform="rotate(-10)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="-114" y="-86" width="228" height="172" rx="18" fill="#B6A8EC" fill-opacity=".03" stroke-opacity=".3"/>
+      <g stroke-opacity=".22">
+        <path d="M-76-86V86M76-86V86M-114-48h38m-38 48h38m-38 48h38M76-48h38M76 0h38M76 48h38"/>
+      </g>
+      <path d="m-22-35 54 35-54 35z" fill="#B6A8EC" fill-opacity=".12" stroke-opacity=".45"/>
+    </g>
+  </g>
+  <text x="1110" y="465" fill="#C0B4DA" fill-opacity=".65" font-family="Arial, sans-serif" font-size="20" text-anchor="middle">Кадр недоступен</text>
+</svg>
