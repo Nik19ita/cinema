@@ -21,7 +21,8 @@ const TooltipCard: FC<ITooltipComponentProps> = ({ film }) => {
         className="tooltip-card__img"
         src={posterUrl}
         alt={film.title}
-        loading="lazy"
+        loading="eager"
+        fetchpriority="high"
       />
 
       <div className="tooltip-card__content">

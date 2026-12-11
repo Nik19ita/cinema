@@ -18,13 +18,15 @@
     line-height: 56px;
   }
 
-  &:hover {
-    color: $color-purple-hover;
-    fill: $color-purple-hover;
-  }
+  @media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: $color-purple-hover;
+      fill: $color-purple-hover;
+    }
 
-  &:hover &__arrow-back {
-    color: $color-purple-hover;
-    fill: $color-purple-hover;
+    &:hover &__arrow-back {
+      color: $color-purple-hover;
+      fill: $color-purple-hover;
+    }
   }
 }

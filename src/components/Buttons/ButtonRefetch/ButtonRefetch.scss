@@ -5,8 +5,10 @@
         fill: $color-white;
     }
 
-    &:hover svg {
-        stroke: $color-purple;
-        fill: $color-purple;
+    @media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
+        &:hover svg {
+            stroke: $color-purple;
+            fill: $color-purple;
+        }
     }
 }

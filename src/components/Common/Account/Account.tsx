@@ -1,10 +1,10 @@
-import AcсountComponent from "../AccountComponent/AccountComponent";
+import AccountComponent from "../AccountComponent/AccountComponent";
 import "./Account.scss";
 
 const Account = () => {
   return (
     <div className="account">
-      <AcсountComponent />
+      <AccountComponent />
     </div>
   );
 };

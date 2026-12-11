@@ -42,12 +42,14 @@
       height: 36px;
     }
 
-    svg:hover rect {
-      stroke: $color-purple-hover;
-    }
+    @media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
+      svg:hover rect {
+        stroke: $color-purple-hover;
+      }
 
-    svg:hover path {
-      fill: $color-purple-hover;
+      svg:hover path {
+        fill: $color-purple-hover;
+      }
     }
   }
 }

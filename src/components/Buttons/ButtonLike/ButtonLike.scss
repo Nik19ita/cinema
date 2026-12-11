@@ -4,10 +4,12 @@
     @include button-small;
   }
 
-  &__button:hover .like,
-  &__button:hover .aslike {
-    stroke: $color-purple;
-    fill: $color-purple;
+  @media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
+    &__button:hover .like,
+    &__button:hover .aslike {
+      stroke: $color-purple;
+      fill: $color-purple;
+    }
   }
 
   &__alert {

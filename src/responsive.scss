@@ -1,0 +1,336 @@
+@media (max-width: 1199px) {
+  .header,
+  .footer {
+    padding-right: 32px;
+    padding-left: 32px;
+  }
+
+  .header {
+    flex-wrap: wrap;
+    gap: 20px;
+
+    &__logo {
+      margin-right: 0;
+    }
+
+    &__central-block {
+      order: 3;
+      width: 100%;
+      margin-right: 0;
+    }
+  }
+
+  .film-poster,
+  .top-films,
+  .genres-page,
+  .genre,
+  .about-film,
+  .app-user-favorites,
+  .app-user-personal-data {
+    padding-right: 32px;
+    padding-left: 32px;
+  }
+
+  .list-films__content,
+  .genres-page__cards-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 32px 24px;
+  }
+
+  .card,
+  .genre-card {
+    width: 100%;
+  }
+
+  .card {
+    height: auto;
+    aspect-ratio: 2 / 3;
+  }
+
+  .user-favorites-list {
+    margin-right: -32px;
+    margin-left: -32px;
+    padding-right: 32px;
+    padding-left: 32px;
+  }
+
+  .player__content {
+    width: min(80%, 900px);
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 767px) {
+  .header,
+  .footer {
+    padding: 20px 24px;
+  }
+
+  .header {
+    position: relative;
+    z-index: 20;
+    gap: 16px;
+
+    &__central-block {
+      display: block;
+    }
+
+    &__navigation {
+      display: none;
+      position: absolute;
+      top: calc(100% - 8px);
+      right: 24px;
+      left: 24px;
+      padding: 8px;
+      border: 1px solid #554b65;
+      border-radius: 16px;
+      background: #19161f;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    &__navigation--open {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+    }
+
+    &__navigation .header__link {
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 18px;
+    }
+
+    &__navigation .header__link.active {
+      background: #3a2a57;
+      color: #e6d6ff;
+    }
+
+    &__navigation .header__link.active::before {
+      content: none;
+    }
+
+    &__menu-button {
+      display: grid;
+      place-items: center;
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      border: 1px solid #554b65;
+      border-radius: 12px;
+      background: #292431;
+      color: white;
+    }
+
+    &__menu-icon,
+    &__menu-icon::before,
+    &__menu-icon::after {
+      display: block;
+      width: 19px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+    }
+
+    &__menu-icon {
+      position: relative;
+    }
+
+    &__menu-icon::before,
+    &__menu-icon::after {
+      content: "";
+      position: absolute;
+      left: 0;
+    }
+
+    &__menu-icon::before {
+      top: -6px;
+    }
+
+    &__menu-icon::after {
+      top: 6px;
+    }
+  }
+
+  .div-for-tooltip {
+    max-width: none;
+    min-width: 0;
+  }
+
+  .account {
+    min-width: 0;
+    max-width: 50%;
+    overflow-wrap: anywhere;
+  }
+
+  .film-poster,
+  .top-films,
+  .genres-page,
+  .genre,
+  .about-film,
+  .app-user-favorites,
+  .app-user-personal-data {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .film-poster {
+    padding-top: 220px;
+    padding-bottom: 40px;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(
+        180deg,
+        transparent 10%,
+        rgba(0, 0, 0, 0.9) 85%
+      );
+      pointer-events: none;
+    }
+
+    &__image {
+      object-position: center top;
+    }
+
+    &__h1,
+    &__paragraf {
+      width: 100%;
+    }
+
+    &__h1 {
+      font-size: clamp(28px, 6vw, 40px);
+      line-height: 1.15;
+    }
+
+    &__paragraf {
+      margin-bottom: 32px;
+      font-size: 18px;
+      line-height: 1.4;
+    }
+
+    &__block-buttons,
+    .raiting-block {
+      flex-wrap: wrap;
+    }
+  }
+
+  .film-poster--fixed {
+    height: auto;
+    min-height: 640px;
+
+    .film-poster__block-buttons {
+      margin-top: 24px;
+    }
+  }
+
+  .top-films,
+  .genres-page,
+  .genre,
+  .about-film,
+  .app-user-personal-data {
+    padding-top: 40px;
+    padding-bottom: 64px;
+  }
+
+  .top-films__h2,
+  .genres-page__h2,
+  .about-film__h2,
+  .user-page__h2,
+  .button-back__h2 {
+    margin-bottom: 32px;
+    font-size: 32px;
+    line-height: 1.2;
+  }
+
+  .footer {
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .user-favorites-list {
+    height: auto;
+    margin-right: -24px;
+    margin-left: -24px;
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .player__content {
+    width: min(100% - 64px, 640px);
+  }
+}
+
+@media (max-width: 420px) {
+  .header,
+  .footer {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .header__logo svg {
+    max-width: 110px;
+    height: auto;
+  }
+
+  .film-poster,
+  .top-films,
+  .genres-page,
+  .genre,
+  .about-film,
+  .app-user-favorites,
+  .app-user-personal-data {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .film-poster {
+    padding-top: 180px;
+
+    &__block-buttons {
+      gap: 12px;
+    }
+  }
+
+  .button-purple {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .list-films__content,
+  .genres-page__cards-list {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .card {
+    max-width: 300px;
+    justify-self: center;
+  }
+
+  .footer__rights {
+    display: block;
+    margin-top: 12px;
+  }
+
+  .user-favorites-list {
+    margin-right: -16px;
+    margin-left: -16px;
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .player__container {
+    padding-top: 120px;
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .player__content {
+    width: 100%;
+  }
+}

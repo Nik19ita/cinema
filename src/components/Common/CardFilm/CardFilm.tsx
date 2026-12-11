@@ -17,7 +17,8 @@ const CardFilm: FC<ICardFilmProps> = ({ url, id, index, title }) => {
         className="card-img"
         src={url}
         alt={title || "Постер фильма"}
-        loading="lazy"
+        loading="eager"
+        fetchpriority="high"
         width={224}
         height={336}
       />

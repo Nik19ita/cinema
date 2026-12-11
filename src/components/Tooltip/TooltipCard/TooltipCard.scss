@@ -29,6 +29,8 @@
   }
 }
 
-.card-tooltip:hover {
-  border: 1px solid wheat;
+@media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
+  .card-tooltip:hover {
+    border: 1px solid wheat;
+  }
 }

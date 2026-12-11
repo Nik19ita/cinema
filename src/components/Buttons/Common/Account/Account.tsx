@@ -1,10 +1,10 @@
-import { div } from "framer-motion/client";
+import AccountComponent from "../../../Common/AccountComponent/AccountComponent";
 import "./Account.scss";
 
 const Account = () => {
   return (
     <div className="account">
-      <AcсountComponent />
+      <AccountComponent />
     </div>
   );
 };

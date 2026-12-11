@@ -38,7 +38,8 @@ const GenreCard: FC<IGenreCard> = ({ genreNameEng, genreNameRus }) => {
           className="genre-card__image"
           src={genreImages[genreNameEng]}
           alt=""
-          loading="lazy"
+          loading="eager"
+          fetchpriority="high"
         />
       )}
       <div className="genre-card__name">{genreNameRus}</div>

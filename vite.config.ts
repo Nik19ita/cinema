@@ -3,7 +3,7 @@ import { defineConfig } from "vite";
 import svgr from "vite-plugin-svgr";
 import tsconfigPaths from "vite-tsconfig-paths";
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   css: {
     preprocessorOptions: {
       scss: {
@@ -18,5 +18,5 @@ export default defineConfig({
       projects: ["tsconfig.json"],
     }),
   ],
-  base: "/cinema/",
-});
+  base: command === "serve" ? "/" : "/cinema/",
+}));

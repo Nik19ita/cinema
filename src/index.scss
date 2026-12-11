@@ -80,8 +80,10 @@ input:-webkit-autofill:active {
   border-radius: 28px;
 }
 
-.button-purple:hover {
-  background-color: $color-placeholder-hover;
+@media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
+  .button-purple:hover {
+    background-color: $color-placeholder-hover;
+  }
 }
 
 .button-transparent {
@@ -111,3 +113,5 @@ form {
   position: relative;
   margin-bottom: 24px;
 }
+
+@import "./responsive.scss";

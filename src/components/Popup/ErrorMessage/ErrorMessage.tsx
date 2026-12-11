@@ -10,6 +10,14 @@ interface IErrorMessageProps {
 }
 
 const ErrorMessage: FC<IErrorMessageProps> = ({ errors, isError, type }) => {
+  if (errors?.email) {
+    return (
+      <span className="error-messsage error-errors">
+        {errors.email.message}
+      </span>
+    );
+  }
+
   if (errors?.password) {
     return (
       <span className="error-messsage error-errors">

@@ -42,6 +42,7 @@ const InputPopup: FC<IInputPopupProps> = ({
 }) => {
   const [value, setValue] = useState("");
   const [focus, setFocus] = useState(false);
+  const registration = register(type);
 
   return (
     <div className="input-popup-block">
@@ -52,8 +53,9 @@ const InputPopup: FC<IInputPopupProps> = ({
         value={value}
         onMouseEnter={() => setFocus(true)}
         onMouseLeave={() => setFocus(false)}
-        {...register(type)}
+        {...registration}
         onChange={(e) => {
+          void registration.onChange(e);
           changeInput(type);
           setValue(e.target.value);
           setChangeInput(false);

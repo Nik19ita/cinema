@@ -24,11 +24,7 @@ const TopFilms = () => {
       )}
       {data?.length === 0 && <p role="status">Список фильмов пока пуст.</p>}
       {data && data.length > 0 && (
-        <CardsList
-          list={data}
-          listName="top-list"
-          countCard={data.length}
-        />
+        <CardsList list={data} listName="top-list" countCard={data.length} />
       )}
     </section>
   );

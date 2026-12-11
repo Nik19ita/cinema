@@ -5,10 +5,9 @@ import Player from "../../Common/Player/Player";
 
 interface IButtonTrailer {
   videoId: string;
-  title: string;
 }
 
-const ButtonTrailer: FC<IButtonTrailer> = ({ videoId, title }) => {
+const ButtonTrailer: FC<IButtonTrailer> = ({ videoId }) => {
   const [playerOpen, setPlayerOpen] = useState(false);
   const rootElement = document.getElementById("modal-root")!;
   useWhenOpenModal(playerOpen);
@@ -28,7 +27,6 @@ const ButtonTrailer: FC<IButtonTrailer> = ({ videoId, title }) => {
           videoId={videoId}
           openPlayer={playerOpen}
           closePlayer={closePlayer}
-          title={title}
         />,
         rootElement,
       )}

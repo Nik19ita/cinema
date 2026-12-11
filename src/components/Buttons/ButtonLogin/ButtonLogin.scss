@@ -6,6 +6,8 @@
   font-size: 24px;
 }
 
-.button-login:hover {
-  color: $color-purple-hover;
+@media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
+  .button-login:hover {
+    color: $color-purple-hover;
+  }
 }

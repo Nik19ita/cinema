@@ -37,6 +37,8 @@ const PosterFilm: FC<IPosterFilmProps> = ({ idFilm }) => {
           src={backdropUrl}
           fallbackSrc={backdropPlaceholder}
           alt=""
+          loading="eager"
+          fetchpriority={idFilm ? undefined : "high"}
         />
         <div className="film-poster__content">
           <RaitingBlock
@@ -52,7 +54,7 @@ const PosterFilm: FC<IPosterFilmProps> = ({ idFilm }) => {
           <p className="film-poster__paragraf">{plot}</p>
 
           <div className="film-poster__block-buttons">
-            <ButtonTrailer videoId={trailerYouTubeId} title={title} />
+            <ButtonTrailer videoId={trailerYouTubeId} />
 
             {!idFilm && <ButtonAboutFilm id={id} />}
 
