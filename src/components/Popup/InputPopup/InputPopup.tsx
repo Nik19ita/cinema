@@ -7,6 +7,7 @@ import "./InputPopup.scss";
 
 interface IInputPopupProps {
   type: typeInput;
+  autoComplete?: string;
   error?: string;
   setChangeInput: Dispatch<React.SetStateAction<boolean>>;
   changeInput: UseFormClearErrors<{
@@ -35,6 +36,7 @@ interface IInputPopupProps {
 
 const InputPopup: FC<IInputPopupProps> = ({
   type,
+  autoComplete,
   error,
   register,
   changeInput,
@@ -48,7 +50,23 @@ const InputPopup: FC<IInputPopupProps> = ({
     <div className="input-popup-block">
       <input
         className={`input-popup input-popup_${type} ${value && "value"} ${error && "error"} ${focus && !value && "focus"}`}
-        type="text"
+        type={
+          type === "email"
+            ? "email"
+            : type.includes("password")
+              ? "password"
+              : "text"
+        }
+        autoComplete={
+          autoComplete ??
+          (type === "email"
+            ? "email"
+            : type === "name"
+              ? "given-name"
+              : type === "surname"
+                ? "family-name"
+                : "new-password")
+        }
         placeholder={fnPlaceholderText(type)}
         value={value}
         onMouseEnter={() => setFocus(true)}

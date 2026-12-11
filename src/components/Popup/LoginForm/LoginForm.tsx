@@ -36,6 +36,7 @@ const Login = () => {
       >
         <InputPopup
           type="email"
+          autoComplete="username"
           error={errors?.email?.message}
           register={register}
           changeInput={clearErrors}
@@ -44,6 +45,7 @@ const Login = () => {
 
         <InputPopup
           type="password"
+          autoComplete="current-password"
           error={errors?.password?.message}
           register={register}
           changeInput={clearErrors}

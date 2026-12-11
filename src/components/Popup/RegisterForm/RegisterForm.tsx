@@ -39,6 +39,7 @@ const Register = () => {
       >
         <InputPopup
           type="email"
+          autoComplete="email"
           error={errors?.email?.message}
           register={register}
           changeInput={clearErrors}
@@ -63,6 +64,7 @@ const Register = () => {
 
         <InputPopup
           type="password"
+          autoComplete="new-password"
           error={errors?.password?.message}
           register={register}
           changeInput={clearErrors}
@@ -71,6 +73,7 @@ const Register = () => {
 
         <InputPopup
           type="passwordConfirm"
+          autoComplete="new-password"
           error={errors?.passwordConfirm?.message}
           register={register}
           changeInput={clearErrors}

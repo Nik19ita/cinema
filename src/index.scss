@@ -48,6 +48,9 @@ button {
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
 
+  user-select: none;
+  -webkit-user-select: none;
+
   &:focus:not(:focus-visible) {
     outline: none;
   }
