@@ -1,29 +1,7 @@
-.user-page {
-  margin-bottom: 64px;
+.app-user-favorites {
+  padding: 64px 80px 0;
+}
 
-  &__h2 {
-    margin-bottom: 64px;
-    font-size: 48px;
-    font-weight: 700;
-    line-height: 56px;
-    color: $color-white;
-  }
-
-  &__navlink {
-    position: relative;
-    margin-right: 24px;
-    text-decoration: none;
-    color: $color-white;
-    font-size: 24px;
-
-    svg {
-      fill: $color-white;
-    }
-  }
-
-  @media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
-    &:hover {
-      color: $color-purple-hover;
-    }
-  }
+.app-user-personal-data {
+  padding: 64px 80px 160px;
 }

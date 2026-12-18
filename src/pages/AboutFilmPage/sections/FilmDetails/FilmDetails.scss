@@ -1,0 +1,221 @@
+.about-film {
+  width: min(100% - 160px, 1120px);
+  margin: 0 auto;
+  padding: 56px 0 120px;
+  color: $color-white;
+
+  &__card {
+    padding: 32px;
+    border: 1px solid #2a2731;
+    border-radius: 20px;
+    background: #131216;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  &__h2 {
+    margin: 0;
+    font-size: clamp(26px, 3vw, 32px);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  &__eyebrow {
+    color: #a8a2b3;
+    font-size: 11px;
+    line-height: 18px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+  }
+
+  &__facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0 0 28px;
+    padding: 28px 0;
+    border-top: 1px solid #37303f;
+    border-bottom: 1px solid #37303f;
+  }
+
+  &__fact {
+    min-width: 0;
+    padding: 0 24px;
+
+    & + & {
+      border-left: 1px solid #37303f;
+    }
+
+    &:first-child {
+      padding-left: 0;
+    }
+
+    &:last-child {
+      padding-right: 0;
+    }
+  }
+
+  &__label {
+    min-width: 0;
+    margin: 0;
+    color: #aea7bb;
+    font-size: 14px;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+  }
+
+  &__fact &__label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    color: #b9a2ff;
+  }
+
+  &__number {
+    min-width: 0;
+    margin: 0;
+    font-size: clamp(22px, 2.4vw, 30px);
+    line-height: 1.35;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  &__credits {
+    display: grid;
+    gap: 24px;
+    margin: 0;
+  }
+
+  &__credit {
+    position: relative;
+    min-width: 0;
+    padding-left: 16px;
+
+    &::before {
+      position: absolute;
+      top: 4px;
+      left: 0;
+      width: 3px;
+      height: 32px;
+      border-radius: 3px;
+      background: rgba(185, 162, 255, 0.65);
+      content: "";
+    }
+  }
+
+  &__value {
+    min-width: 0;
+    margin: 6px 0 0;
+    font-size: 17px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  &__value--empty {
+    color: #9b93ab;
+  }
+}
+
+@media (max-width: 1023px) {
+  .about-film {
+    width: calc(100% - 80px);
+
+    &__fact {
+      padding-right: 18px;
+      padding-left: 18px;
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .about-film {
+    width: calc(100% - 48px);
+    padding: 40px 0 72px;
+
+    &__card {
+      padding: 24px;
+      border-radius: 16px;
+    }
+
+    &__header {
+      margin-bottom: 24px;
+    }
+
+    &__eyebrow {
+      display: none;
+    }
+
+    &__h2 {
+      font-size: 22px;
+      line-height: 1.2;
+    }
+
+    &__facts {
+      padding: 24px 0;
+    }
+
+    &__fact {
+      padding-right: 12px;
+      padding-left: 12px;
+    }
+
+    &__label {
+      font-size: 12px;
+    }
+
+    &__value {
+      font-size: 14px;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .about-film {
+    &__facts {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    &__fact {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: baseline;
+      gap: 16px;
+      padding: 0;
+
+      & + & {
+        border-left: 0;
+      }
+    }
+
+    &__fact &__label {
+      margin-bottom: 0;
+    }
+
+    &__number {
+      text-align: right;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .about-film {
+    width: calc(100% - 32px);
+
+    &__card {
+      padding: 20px;
+    }
+  }
+}

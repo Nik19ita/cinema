@@ -1,21 +1,18 @@
-import { NavLink } from "react-router-dom";
-import AsLike from "../../assets/img/aslike.svg?react";
-import Name from "../../assets/img/name.svg?react";
+import { UserNavigation } from "@/pages/UserPage/sections/UserNavigation";
+import { UserFavorites } from "@/pages/UserPage/sections/UserFavorites";
+import { UserPersonalData } from "@/pages/UserPage/sections/UserPersonalData";
 import "./UserPage.scss";
 
-const UserPage = () => {
+interface UserPageProps {
+  section: "favorites" | "personal-data";
+}
+
+const UserPage = ({ section }: UserPageProps) => {
   return (
-    <div className="user-page">
-      <h2 className="user-page__h2">Мой аккаунт</h2>
-
-      <NavLink to="/user-favorites" className="user-page__navlink">
-        <AsLike /> Избранные фильмы
-      </NavLink>
-
-      <NavLink to="/user-personal-data" className="user-page__navlink">
-        <Name /> Настройка аккаунта
-      </NavLink>
-    </div>
+    <section className={`app-user-${section}`}>
+      <UserNavigation />
+      {section === "favorites" ? <UserFavorites /> : <UserPersonalData />}
+    </section>
   );
 };
 

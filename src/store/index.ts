@@ -1,5 +1,5 @@
 import { configureStore } from "@reduxjs/toolkit";
-import projectReducer from "./slice";
+import projectReducer from "@/store/slice";
 
 const store = configureStore({
   reducer: {

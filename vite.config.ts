@@ -7,7 +7,7 @@ export default defineConfig(({ command }) => ({
   css: {
     preprocessorOptions: {
       scss: {
-        additionalData: `@import "src/assets/style/globals.scss";`,
+        additionalData: `@import "src/_tokens.scss";`,
       },
     },
   },
@@ -15,7 +15,7 @@ export default defineConfig(({ command }) => ({
     svgr(),
     react(),
     tsconfigPaths({
-      projects: ["tsconfig.json"],
+      projects: ["tsconfig.json", "tsconfig.e2e.json"],
     }),
   ],
   base: command === "serve" ? "/" : "/cinema/",

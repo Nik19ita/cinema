@@ -1,28 +1,50 @@
 import { useParams } from "react-router-dom";
-import PosterFilm from "../../components/Sections/PosterFilm/PosterFilm";
-import useQueryFilm from "../../hooks/QueryFilm";
+import { requests } from "@/api/request";
+import { MovieHero } from "@/layers/widgets/movie-hero";
+import { Button } from "@/layers/ui-kit";
+import useApiQuery from "@/api/tanstack/useApiQuery";
+import { isFilm } from "@/layers/entities/movie";
+import { IFilm } from "@/layers/entities/movie";
+import { FilmDetails } from "@/pages/AboutFilmPage/sections/FilmDetails";
 import "./AboutFilmPage.scss";
 
 const AboutFilmPage = () => {
   const { movieId } = useParams();
-  const { data, isSuccess } = useQueryFilm(Number(movieId));
+  const movieIdNumber = Number(movieId);
+  const { data, isSuccess, isError, isFetching, refetch } = useApiQuery<IFilm>({
+    queryKey: ["movie", movieIdNumber],
+    ...requests.movieById(movieIdNumber),
+  });
 
-  if (isSuccess) {
+  if (isSuccess && isFilm(data)) {
     return (
       <>
-        <PosterFilm idFilm={Number(movieId)} />
-        <div className="about-film">
-          <h2 className="about-film__h2">О фильме</h2>
-          <p className="about-film__paragraf">{`Язык оригинала..................... ${data.language ? data.language : "Неизвестно"}`}</p>
-          <p className="about-film__paragraf">{`Бюджет....................................  ${data.budget ? data.budget : "Неизвестно"}`}</p>
-          <p className="about-film__paragraf">{`Выручка...................................  ${data.revenue ? `${data.revenue} $` : "Неизвестно"}`}</p>
-          <p className="about-film__paragraf">{`Режиссер.................................  ${data.director ? data.director : "Неизвестно"}`}</p>
-          <p className="about-film__paragraf">{`Продакшен..............................  ${data.production ? data.production : "Неизвестно"}`}</p>
-          <p className="about-film__paragraf">{`Награды...................................  ${data.awardsSummary ? data.awardsSummary : "Неизвестно"}`}</p>
-        </div>
+        <MovieHero movieId={movieIdNumber} />
+        <FilmDetails film={data} />
       </>
     );
   }
+
+  if (isError || (isSuccess && !isFilm(data))) {
+    return (
+      <main className="about-film-state" role="alert">
+        <p>Не удалось загрузить фильм. Попробуйте ещё раз.</p>
+        <Button
+          type="button"
+          onClick={() => void refetch()}
+          disabled={isFetching}
+        >
+          {isFetching ? "Загружаем…" : "Повторить загрузку"}
+        </Button>
+      </main>
+    );
+  }
+
+  return (
+    <main className="about-film-state" role="status">
+      Загружаем фильм…
+    </main>
+  );
 };
 
 export default AboutFilmPage;

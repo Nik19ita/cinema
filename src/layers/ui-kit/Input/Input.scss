@@ -1,0 +1,69 @@
+.ui-input-control {
+  position: relative;
+  width: 100%;
+
+  &--outlined {
+    height: 56px;
+    margin-bottom: 12px;
+
+    .ui-input {
+      width: 100%;
+      height: 100%;
+      padding: 16px;
+      font-size: 18px;
+      line-height: 24px;
+      color: $color-black;
+      background: $color-white;
+      border: 1px solid $color-black;
+      border-radius: 8px;
+
+      &::placeholder {
+        color: $color-placeholder;
+      }
+
+      &:focus {
+        outline: none;
+        border-color: transparent;
+      }
+
+      &:hover:placeholder-shown {
+        border-color: $color-placeholder-hover;
+      }
+
+      &:hover:placeholder-shown + .ui-input__icon {
+        color: $color-placeholder-hover;
+      }
+
+      &:not(:placeholder-shown) + .ui-input__icon {
+        color: $color-black;
+      }
+
+      &[aria-invalid="true"] {
+        border-color: $color-error;
+      }
+
+      &[aria-invalid="true"] + .ui-input__icon {
+        color: $color-error;
+      }
+    }
+
+    &:has(.ui-input__icon) .ui-input {
+      padding-left: 50px;
+    }
+  }
+}
+
+.ui-input__icon {
+  position: absolute;
+  top: 50%;
+  left: 20px;
+  display: flex;
+  transform: translateY(-50%);
+  color: $color-placeholder;
+  pointer-events: none;
+
+  svg {
+    display: block;
+    fill: currentColor;
+  }
+}

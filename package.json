@@ -5,9 +5,11 @@
   "type": "module",
   "homepage": "http://Nik19ita.github.io/cinema",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build && node scripts/create-gh-pages-fallback.mjs",
     "test": "node --experimental-strip-types --test",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
     "lint": "npx eslint . --report-unused-disable-directives --max-warnings 0 ",
     "preview": "vite preview",
     "predeploy": "npm run build",
@@ -32,6 +34,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.9.1",
+    "@playwright/test": "1.66.0",
     "@types/react": "^18.2.14",
     "@types/react-dom": "^18.2.6",
     "@typescript-eslint/eslint-plugin": "^8.3.0",

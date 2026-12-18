@@ -1,16 +1,14 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
-type typeModal = "login" | "register" | "succes";
-type typeLikeView = "like" | "aslike";
-type typeAlertMessege = boolean;
+type ModalType = "login" | "register" | "succes";
+type AlertMessageType = boolean;
 
 type TodosState = {
   modal: {
     open: boolean;
-    typeModal: typeModal;
+    typeModal: ModalType;
   };
-  likeView: typeLikeView;
-  alertMessege: typeAlertMessege;
+  alertMessege: AlertMessageType;
 };
 
 const initialState: TodosState = {
@@ -18,7 +16,6 @@ const initialState: TodosState = {
     open: false,
     typeModal: "login",
   },
-  likeView: "aslike",
   alertMessege: false,
 };
 
@@ -29,19 +26,16 @@ const projectSlice = createSlice({
     isOpenModal(state, action: PayloadAction<boolean>) {
       state.modal.open = action.payload;
     },
-    changeModal(state, action: PayloadAction<typeModal>) {
+    changeModal(state, action: PayloadAction<ModalType>) {
       state.modal.typeModal = action.payload;
     },
-    changeLikeView(state, action: PayloadAction<typeLikeView>) {
-      state.likeView = action.payload;
-    },
-    changeAlertMessage(state, action: PayloadAction<typeAlertMessege>) {
+    changeAlertMessage(state, action: PayloadAction<AlertMessageType>) {
       state.alertMessege = action.payload;
     },
   },
 });
 
-export const { isOpenModal, changeModal, changeLikeView, changeAlertMessage } =
+export const { isOpenModal, changeModal, changeAlertMessage } =
   projectSlice.actions;
 
 export default projectSlice.reducer;

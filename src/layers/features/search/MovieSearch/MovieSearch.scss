@@ -1,0 +1,43 @@
+.search-input-container {
+  position: relative;
+  max-width: 559px;
+  flex-grow: 1;
+}
+
+.movie-search {
+  width: 100%;
+  padding-left: 45px;
+  height: 48px;
+  font-size: 18px;
+  color: $color-white;
+  border: none;
+  border-radius: 8px;
+  background-color: $color-grey-1;
+}
+
+.search-input-container .ui-input__icon {
+  left: 16px;
+}
+
+.movie-search::placeholder {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 24px;
+  text-align: left;
+}
+
+.movie-search:focus-visible {
+  outline: none;
+}
+
+.movie-search:active(:not(:focus-visible)),
+.movie-search:hover(:not(:focus-visible)) {
+  outline: none;
+}
+
+.remove {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  cursor: pointer;
+}

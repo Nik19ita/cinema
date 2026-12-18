@@ -1,0 +1,46 @@
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding: 40px 80px;
+
+  @mixin footer-text {
+    margin-right: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 24px;
+    text-align: left;
+  }
+
+  &__LLC {
+    @include footer-text;
+    color: $color-white;
+  }
+
+  &__rights {
+    @include footer-text;
+    color: $color-white-07;
+  }
+
+  &__right-block {
+    display: flex;
+    align-items: flex-end;
+    gap: 24px;
+
+    a {
+      width: 36px;
+      height: 36px;
+    }
+
+    @media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
+      svg:hover rect {
+        stroke: $color-purple-hover;
+      }
+
+      svg:hover path {
+        fill: $color-purple-hover;
+      }
+    }
+  }
+}

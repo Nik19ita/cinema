@@ -1,11 +1,10 @@
-import PosterFilm from "../../components/Sections/PosterFilm/PosterFilm";
-import TopFilms from "../../components/Sections/TopFilms/TopFilms";
-import "./MainPage.scss";
+import { MovieHero } from "@/layers/widgets/movie-hero";
+import { TopFilms } from "@/pages/MainPage/sections/TopFilms";
 
 const MainPage = () => {
   return (
     <>
-      <PosterFilm />
+      <MovieHero />
       <TopFilms />
     </>
   );

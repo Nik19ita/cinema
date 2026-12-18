@@ -1,0 +1,40 @@
+.search-suggestions__not-found {
+  color: $color-white;
+  text-align: center;
+}
+.search-suggestions {
+  position: absolute;
+  top: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 80px;
+  max-height: min(480px, calc(100dvh - 100px));
+  padding: 10px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  background-color: $color-grey-1;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+  z-index: 10;
+
+  &:has(> .search-suggestions__not-found) {
+    align-items: center;
+    justify-content: center;
+    min-height: 66px;
+    padding: 12px;
+  }
+
+  .spinner {
+    margin: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .search-suggestions {
+    max-height: min(480px, calc(100dvh - 90px));
+  }
+}

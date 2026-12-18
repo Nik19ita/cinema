@@ -1,32 +1,45 @@
-# Repository Guidelines
+# Контекст проекта для помощников
 
-## Project Structure & Module Organization
+## О проекте
 
-This is a React 18, TypeScript, and Vite application. Application entry points are `src/main.tsx` and `src/App.tsx`. Keep route-level screens under `src/pages/`, reusable UI under `src/components/`, API requests under `src/api/`, React Query and mutation hooks under `src/hooks/`, Redux setup under `src/store/`, shared types under `src/type/`, and small utilities under `src/helpers/`. Static images and fonts live in `src/assets/`. Vite emits production files to `dist/`; do not edit generated output.
+Cinema — приложение на React 18, TypeScript и Vite. Страницы: главная, список жанров, фильмы жанра, карточка фильма, избранное и личные данные. Есть поиск, авторизация и работа с избранным. Точка входа — `src/main.tsx`, маршруты — `src/App.tsx`.
 
-## Build, Test, and Development Commands
+## Структура
 
-- `npm install` installs the locked dependencies from `package-lock.json`.
-- `npm run dev` starts the local Vite development server.
-- `npm run build` runs the production TypeScript/Vite build and writes to `dist/`.
-- `npm test` runs the Node.js test suite in `tests/`.
-- `npm run lint` runs ESLint across the repository and fails on warnings.
-- `npm run preview` serves the production build locally; run `npm run build` first.
+- `src/pages/` — страницы и их локальные `sections/`.
+- `src/layers/ui-kit/` — общие элементы без предметной логики.
+- `src/layers/entities/movie/` — представление и проверка данных фильма без запросов и состояния приложения.
+- `src/layers/features/` — самостоятельные действия: `auth`, `search`, `favorite-movie`, `watch-trailer`.
+- `src/layers/widgets/` — крупные блоки: `navigation`, `auth` и `movie-hero`.
+- `src/App.tsx` — маршруты и общий каркас из виджетов и `Outlet`, без отдельного слоя `layout`.
+- `src/api/` — единый объект конфигураций запросов (`request.ts`), отправка запросов, TanStack-хуки и типы запросов и ответов в `types/`.
+- `src/store/` — Redux store, slice и типизированные хуки Redux (`hooks.ts`).
+- `src/api/types/` — контракты запросов и ответов API. Тип фильма и общая логика фильма находятся в `entities/movie/`; типы полей и схемы форм лежат рядом с использующими их компонентами в `features/auth/`.
+- `Docs/` — документация по API, компонентам и тестам.
 
-For UI changes, run lint and build and describe manual verification in the pull request.
+Подробнее: [компоненты](Docs/components.md), [API](Docs/api_requests.md), [тесты](Docs/testing.md).
 
-## Coding Style & Naming Conventions
+## Команды и конфигурация
 
-Use TypeScript for application code and React function components with hooks. Follow the repository Prettier settings: two-space indentation, semicolons, double quotes, trailing commas, and an 80-character print width. ESLint enforces React hook rules, self-closing tags, and a maximum of three function parameters. Match existing names: PascalCase for component files and components (for example, `MainPage.tsx`), and descriptive camelCase for helpers and hooks (for example, `GetFilm.ts`, `QueryFilm.ts`). Keep styles alongside their page or component as `.scss` files.
+- `npm ci` — установка зависимостей из lock-файла.
+- `npm run dev` — локальный сервер.
+- `npm run build` — сборка в `dist/`.
+- `npm run lint` — ESLint.
+- `npm test` — тесты Node.js.
+- `npm run test:e2e` — тесты Playwright; при первом запуске нужен `npx playwright install chromium`.
 
-## Testing Guidelines
+Адрес API задаётся через `VITE_API_BASE_URL` в `.env`; пример — `.env.example`. Секреты и локальные значения не добавлять в Git. `dist/` — результат сборки, его не редактировать.
 
-Tests use the built-in Node.js test runner with files named `*.test.mjs` in `tests/`. Run `npm test` for API and helper changes. There is no coverage threshold.
+## Соглашения
 
-## Commit & Pull Request Guidelines
+- Компоненты React и типы именовать в PascalCase; файлы хуков, утилит и других значений — в lowercase/camelCase.
+- Стили `.scss` держать рядом с компонентом. Импорты кода и ресурсов из `src/` могут использовать алиас `@/`.
+- Общие стили, анимации и `@font-face` находятся в `src/index.scss`; Sass-переменные и миксины — в `src/_tokens.scss`. Шрифты `Play` предзагружаются через `index.html`.
+- Направление зависимостей: `App` и страницы → widgets → features → entities → ui-kit. Разные слайсы одного слоя не импортируют друг друга. Внешние потребители импортируют слайсы через публичные `index.ts`.
+- Хуки запросов остаются в `src/api/tanstack/`, хуки Redux — в `src/store/hooks.ts`, а общие хуки виджетов размещаются в `src/layers/widgets/hooks/`.
+- После переноса файлов и компонентов удалять оставшиеся пустые папки.
+- Следовать `.prettierrc` и правилам ESLint.
 
-Recent history uses short, direct summaries, generally describing the change (for example, “Improve movie images, placeholders and modal behavior”). Keep commit subjects concise and action-oriented. Pull requests should explain the user-visible change, note affected pages or flows, link a related issue when available, and include screenshots for visual changes. Include the results of `npm run lint` and `npm run build`.
+## Как поддерживать контекст
 
-## Configuration & Assets
-
-Keep credentials and machine-specific values out of committed files. Review `src/api/Config.ts` before changing API configuration. Add static media to `src/assets/` and use the existing placeholder assets when movie imagery is unavailable.
+После изменений маршрутов, структуры каталогов, API, команд или правил разработки обновлять этот файл и соответствующую страницу в `Docs/` в том же изменении. Вносить проверенные факты о текущем проекте; временные планы и предположения здесь не хранить. Для изменений интерфейса проверять `npm run lint` и нужные страницы на узком и широком экране. Для изменений API и утилит запускать `npm test`. Не запускать `npm run build` и другие команды сборки при обычной разработке и проверке изменений; запускать сборку только по прямому запросу пользователя.

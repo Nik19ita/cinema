@@ -10,7 +10,47 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+test-results/
+playwright-report/
+coverage/
+.nyc_output/
+.cache/
+.vite/
+.hotfix-build/
+.eslintcache
+.sass-cache/
+*.tsbuildinfo
+
+# Local tests and test runner configuration
+tests/
+playwright.config.*
+tsconfig.e2e.json
+
+# Debug artifacts and temporary files
+layout-mobile.png
+/layout-*.png
+/screenshot*.png
+/debug/
+/screenshots/
+/tmp/
+/temp/
+.codex/
+.agents/
+*.trace
+*.har
+*.prof
+*.heapprofile
+*.cpuprofile
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+*.codex.*
 *.local
+.env
+.env.*
+!.env.example
 
 # Editor directories and files
 .vscode/*

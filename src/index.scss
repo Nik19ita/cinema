@@ -1,8 +1,28 @@
+@keyframes activeUnderline {
+  from {
+    width: 0;
+    left: 50%;
+  }
+
+  to {
+    width: 100%;
+    left: 0;
+  }
+}
+
+@keyframes rotate-spinner {
+  from {
+    transform: rotate(0);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @font-face {
   font-family: "Play";
-  src:
-    local("PlayBold"),
-    url("./assets/fonts/PlayBold.woff2") format("woff2");
+  src: url("./assets/fonts/PlayBold.woff2") format("woff2");
   font-display: swap;
   font-weight: 700;
   font-style: normal;
@@ -10,9 +30,7 @@
 
 @font-face {
   font-family: "Play";
-  src:
-    local("PlayRegular"),
-    url("./assets/fonts/PlayRegular.woff2") format("woff2");
+  src: url("./assets/fonts/PlayRegular.woff2") format("woff2");
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -38,6 +56,8 @@ body {
 #root {
   display: flex;
   flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
   max-width: 1440px;
   margin: 0 auto;
 }
@@ -66,41 +86,6 @@ input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
 input:-webkit-autofill:active {
   transition: background-color 5000000s ease-in-out 0s;
-}
-
-.button-purple {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 0 48px;
-  min-height: 56px;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 24px;
-  color: $color-white;
-  background-color: rgba(106, 93, 194, 1);
-  border: none;
-  border-radius: 28px;
-}
-
-@media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
-  .button-purple:hover {
-    background-color: $color-placeholder-hover;
-  }
-}
-
-.button-transparent {
-  border: none;
-  background-color: inherit;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 24px;
-}
-
-.button-center {
-  position: relative;
-  left: 50%;
-  transform: translateX(-50%);
 }
 
 .active::before {

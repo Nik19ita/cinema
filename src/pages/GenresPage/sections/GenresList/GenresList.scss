@@ -1,0 +1,38 @@
+.genres-page {
+  padding: 64px 80px 160px;
+
+  &__h2 {
+    margin-bottom: 64px;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 56px;
+    color: $color-white;
+  }
+
+  &__cards-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 64px 40px;
+  }
+}
+
+@media (min-width: 703px) and (max-width: 1023px) {
+  .genres-page__cards-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px 24px;
+  }
+}
+
+@media (min-width: 401px) and (max-width: 702px) {
+  .genres-page__cards-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 12px;
+  }
+}
+
+@media (max-width: 400px) {
+  .genres-page__cards-list {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}

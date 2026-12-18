@@ -1,0 +1,13 @@
+.open-sign-in-button {
+  cursor: pointer;
+  border: none;
+  background-color: inherit;
+  color: $color-white;
+  font-size: 24px;
+}
+
+@media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
+  .open-sign-in-button:hover {
+    color: $color-purple-hover;
+  }
+}

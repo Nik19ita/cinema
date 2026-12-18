@@ -1,0 +1,37 @@
+.movie-metadata {
+  display: flex;
+  align-items: center;
+  font-weight: 400;
+  line-height: 24px;
+  color: $color-white-07;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.small-rating {
+  gap: 12px;
+  font-size: 12px;
+}
+
+.small-rating .rating {
+  width: 47px;
+  height: 20px;
+  gap: 4px;
+  border-radius: 16px;
+}
+
+.big-rating {
+  gap: 16px;
+  font-size: 18px;
+}
+
+.big-rating .rating {
+  width: 70px;
+  height: 32px;
+  gap: 4px;
+  border-radius: 16px;
+}

@@ -1,5 +1,38 @@
-### This site is developed using React and TS. The builder used is vite. Desktop version (1440px).
+# Cinema
 
-Libraries are used in the project: **React Router**, **Redux Toolkit**, **React Hook Form**, **Zod**, **Tanstack Query**, **Framer Motion**.
+Сайт о фильмах на React, TypeScript и Vite. В приложении есть главная страница, каталог жанров, страницы жанра и фильма, поиск по названию, авторизация и личный кабинет с избранными фильмами.
 
-The site consists of 5 pages: main, about the movie, genre list, genre, personal account. The site has user authorization and the ability to add a movie to favorites. There is a search for a movie by title.
+## Запуск
+
+Требуется Node.js и npm.
+
+```sh
+npm ci
+```
+
+Скопируйте `.env.example` в `.env` и задайте `VITE_API_BASE_URL` — адрес API без завершающего `/`. Затем запустите приложение:
+
+```sh
+npm run dev
+```
+
+## Команды
+
+| Команда | Назначение |
+| --- | --- |
+| `npm run dev` | Локальный сервер Vite |
+| `npm run build` | Сборка для публикации в `dist/` |
+| `npm run preview` | Просмотр собранного приложения |
+| `npm run lint` | Проверка ESLint |
+| `npm test` | Тесты API и вспомогательных функций |
+| `npm run test:e2e` | Тесты интерфейса Playwright |
+
+Для первого запуска тестов Playwright установите Chromium: `npx playwright install chromium`.
+
+## Документация
+
+- [API и обработка запросов](Docs/api_requests.md)
+- [Слои, компоненты и страницы](Docs/components.md)
+- [Тестирование](Docs/testing.md)
+
+Правила работы с кодом и актуальный контекст для помощников находятся в [AGENTS.md](AGENTS.md). При изменении архитектуры или команд обновляйте соответствующую страницу в `Docs/` и `AGENTS.md`.
