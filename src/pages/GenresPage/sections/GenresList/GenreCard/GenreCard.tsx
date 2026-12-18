@@ -34,13 +34,15 @@ const GenreCard: FC<IGenreCard> = ({ genreNameEng, genreNameRus }) => {
       state={{ genreNameEng: genreNameEng, genreNameRus: genreNameRus }}
     >
       {genreImages[genreNameEng] && (
-        <img
-          className="genre-card__image"
-          src={genreImages[genreNameEng]}
-          alt=""
-          loading="eager"
-          fetchpriority="high"
-        />
+        <div className="genre-card__image-wrapper">
+          <img
+            className="genre-card__image"
+            src={genreImages[genreNameEng]}
+            alt=""
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
       )}
       <div className="genre-card__name">{genreNameRus}</div>
     </Link>

@@ -1,6 +1,7 @@
 import { Outlet, Route, Routes } from "react-router-dom";
 import { Footer, Header } from "@/layers/widgets/navigation";
 import { AuthDialog } from "@/layers/widgets/auth";
+import useScrollToTop from "@/layers/widgets/hooks/useScrollToTop";
 import {
   AboutFilmPage,
   GenrePage,
@@ -10,6 +11,8 @@ import {
 } from "@/pages";
 
 const App = () => {
+  useScrollToTop();
+
   return (
     <Routes>
       <Route
