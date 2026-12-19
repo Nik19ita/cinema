@@ -19,9 +19,9 @@
       display: none;
       position: absolute;
       top: calc(100% + 12px);
-      right: 0;
+      right: -64px;
       z-index: 2;
-      width: min(360px, calc(100vw - 48px));
+      width: min(360px, calc(100vw - 160px));
       padding: 8px;
       border: 1px solid #554b65;
       border-radius: 16px;
@@ -56,9 +56,6 @@
     &__mobile-account .user,
     &__mobile-account .open-sign-in-button {
       font-family: inherit;
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 24px;
     }
 
     &__mobile-account {
@@ -92,6 +89,15 @@
 
     &__navigation .header__link.active {
       background: #3a2a57;
+      color: #e6d6ff;
+    }
+
+    &__mobile-account:has(.user.active) {
+      background: #3a2a57;
+      border-radius: 10px;
+    }
+
+    &__mobile-account:has(.user.active) .user {
       color: #e6d6ff;
     }
 
@@ -200,6 +206,12 @@
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
+  .genres-page,
+  .genre,
+  .app-user-personal-data {
+    padding-top: 32px;
+  }
+
   .header__central-block {
     position: static;
   }
@@ -244,18 +256,16 @@
 
     .movie-hero__paragraf {
       display: -webkit-box;
-      height: calc(4 * 1.4em);
+      height: 6em;
       margin-bottom: 0;
       overflow: hidden;
-      font-size: 18px;
-      line-height: 1.4;
       -webkit-box-orient: vertical;
       -webkit-line-clamp: 4;
     }
 
     .movie-hero__description {
       width: 100%;
-      height: calc(4 * 1.4em + 28px);
+      height: 8.5em;
       margin-bottom: 8px;
     }
 
@@ -273,8 +283,9 @@
     .movie-hero__description-toggle {
       display: flex;
       width: max-content;
-      margin: 8px auto 0;
+      margin: 8px auto;
       color: $color-purple-hover;
+      padding-bottom: 8px;
     }
 
     .movie-hero__block-buttons {
@@ -294,7 +305,7 @@
       }
 
       .movie-hero__h1 {
-        height: calc(2 * 1.15em);
+        height: auto;
       }
 
       &:has(.movie-hero__paragraf--expanded) {
@@ -316,15 +327,52 @@
   .movie-hero {
     height: auto;
     min-height: 0;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 20 / 9;
+  }
+
+  .movie-hero__content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .movie-hero__block-buttons {
+    margin-top: auto;
+  }
+
+  .movie-hero__paragraf {
+    display: -webkit-box;
+    max-height: 128px;
+    margin-bottom: 0;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+  }
+
+  .movie-hero__paragraf--expanded {
+    display: block;
+    max-height: none;
+    height: auto;
+    overflow: visible;
+    -webkit-line-clamp: unset;
+  }
+
+  .movie-hero__description-toggle {
+    display: none;
   }
 
   .movie-hero--fixed {
     height: auto;
     min-height: 0;
 
+    .movie-hero__h1 {
+      height: auto;
+    }
+
     .movie-hero__description {
-      height: 128px;
+      height: auto;
+      min-height: 128px;
     }
 
     .movie-hero__paragraf {
@@ -334,42 +382,10 @@
 }
 
 @media (max-width: 767px) {
-  .open-sign-in-button {
-    font-size: 16px;
-  }
-
-  .button-purple,
-  .button-transparent {
-    font-size: 16px;
-  }
-
   .user-profile-field {
     &__circle {
       width: 48px;
       height: 48px;
-      font-size: 20px;
-    }
-
-    &__params {
-      font-size: 14px;
-      line-height: 20px;
-    }
-
-    &__text {
-      font-size: 18px;
-      line-height: 24px;
-    }
-  }
-
-  .success {
-    &__h2 {
-      font-size: 20px;
-      line-height: 1.2;
-    }
-
-    &__p {
-      font-size: 16px;
-      line-height: 1.4;
     }
   }
 
@@ -412,12 +428,6 @@
       .movie-search {
         height: 44px;
         padding-left: 40px;
-        font-size: 16px;
-      }
-
-      .movie-search::placeholder {
-        font-size: 16px;
-        line-height: 20px;
       }
 
       .search-input-container .ui-input__icon {
@@ -472,9 +482,6 @@
     &__mobile-account .user,
     &__mobile-account .open-sign-in-button {
       font-family: inherit;
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 24px;
     }
 
     &__mobile-account .user,
@@ -497,6 +504,15 @@
 
     &__navigation .header__link.active {
       background: #3a2a57;
+      color: #e6d6ff;
+    }
+
+    &__mobile-account:has(.user.active) {
+      background: #3a2a57;
+      border-radius: 10px;
+    }
+
+    &__mobile-account:has(.user.active) .user {
       color: #e6d6ff;
     }
 
@@ -583,9 +599,9 @@
 
   .genre-card {
     &__name {
-      min-height: 64px;
-      font-size: clamp(16px, 4.5vw, 20px);
-      line-height: 1.2;
+      min-height: 0;
+      padding-top: 12px;
+      padding-bottom: 12px;
     }
   }
 
@@ -615,15 +631,8 @@
       width: 100%;
     }
 
-    &__h1 {
-      font-size: clamp(24px, 6vw, 32px);
-      line-height: 1.15;
-    }
-
     &__paragraf {
       margin-bottom: 32px;
-      font-size: 16px;
-      line-height: 1.4;
     }
 
     &__block-buttons,
@@ -635,7 +644,7 @@
   .movie-hero {
     height: auto;
     min-height: 0;
-    padding: 0 0 32px;
+    padding: 0 0 16px;
 
     &::after {
       display: none;
@@ -668,7 +677,6 @@
     .movie-hero__movie-metadata {
       margin-bottom: 12px;
       gap: 10px;
-      font-size: 14px;
 
       &.big-rating .rating {
         width: 56px;
@@ -680,25 +688,21 @@
       margin-bottom: 12px;
       height: calc(2 * 1.15em);
       overflow: hidden;
-      font-size: clamp(22px, 6vw, 26px);
-      line-height: 1.15;
     }
 
     .movie-hero__paragraf {
       margin-bottom: 0;
-      height: calc(4 * 1.35em);
+      height: 6em;
       display: -webkit-box;
       overflow: hidden;
-      font-size: 14px;
-      line-height: 1.35;
       -webkit-box-orient: vertical;
       -webkit-line-clamp: 4;
     }
 
     .movie-hero__description {
       width: 100%;
-      height: calc(4 * 1.35em + 28px);
-      margin-bottom: 8px;
+      height: 8.5em;
+      margin-bottom: 0;
     }
 
     .movie-hero__paragraf--expanded {
@@ -716,8 +720,8 @@
       display: flex;
       width: max-content;
       margin: 8px auto 0;
-      font-size: 14px;
       color: $color-purple-hover;
+      padding-bottom: 8px;
     }
 
     .movie-hero__description:has(.movie-hero__paragraf--expanded)
@@ -735,8 +739,6 @@
         min-height: 44px;
         margin-right: 0;
         padding: 0 16px;
-        font-size: 14px;
-        line-height: 20px;
         border-radius: 28px;
         white-space: nowrap;
       }
@@ -802,15 +804,23 @@
   }
 
   .app-user-favorites {
-    padding-top: 40px;
+    padding-top: 16px;
+  }
+
+  .app-user-personal-data {
+    padding-top: 16px;
+  }
+
+  .genres-page {
+    padding-top: 16px;
   }
 
   .top-films {
-    padding-top: 4px;
+    padding-top: 16px;
   }
 
   .genre {
-    padding-top: 8px;
+    padding-top: 16px;
     padding-bottom: 64px;
   }
 
@@ -819,23 +829,25 @@
   .user-page__h2,
   .button-back__h2 {
     margin-bottom: 32px;
-    font-size: clamp(22px, 5vw, 28px);
-    line-height: 1.15;
   }
 
   .button-back__h2 {
     margin-bottom: 0;
-    font-size: clamp(28px, 8vw, 32px);
-    line-height: 36px;
   }
 
   .footer {
     flex-wrap: wrap;
     gap: 24px;
 
+    &__legal {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
     &__LLC,
     &__rights {
-      font-size: 16px;
+      margin-right: 0;
     }
   }
 
@@ -853,10 +865,6 @@
 }
 
 @media (max-width: 420px) {
-  .open-sign-in-button {
-    font-size: 16px;
-  }
-
   .header,
   .footer {
     padding-right: 16px;
@@ -893,7 +901,7 @@
   }
 
   .movie-hero {
-    padding: 0 0 32px;
+    padding: 0 0 16px;
 
     .movie-hero__image {
       width: 100%;
@@ -917,7 +925,7 @@
 
   .footer__rights {
     display: block;
-    margin-top: 12px;
+    margin-top: 0;
   }
 
   .user-favorites-list {
@@ -936,4 +944,27 @@
   .player__content {
     width: 100%;
   }
+}
+
+
+.movie-hero.movie-hero--detail .movie-hero__description {
+  height: auto;
+}
+
+@media (max-width: 1023px) {
+  .movie-hero.movie-hero--detail .movie-hero__description {
+    padding-bottom: 10px;
+  }
+}
+
+.movie-hero.movie-hero--detail .movie-hero__paragraf {
+  display: block;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+}
+
+.movie-hero.movie-hero--detail .movie-hero__description-toggle {
+  display: none;
 }

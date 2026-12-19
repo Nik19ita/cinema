@@ -11,15 +11,32 @@
 
   &__alert {
     position: absolute;
-    padding: 10px 20px;
-    bottom: -70px;
-    left: -66px;
+    bottom: -64px;
+    left: 50%;
+    z-index: 5;
+    padding: 10px 16px;
+    border: 1px solid #554b65;
+    border-radius: 12px;
+    box-shadow: 0 12px 24px rgb(0 0 0 / 35%);
+    transform: translateX(-50%);
     white-space: nowrap;
-    font-size: 20px;
     text-align: center;
-    color: $color-error;
-    background-color: $color-white;
-    border-radius: 10px;
+    color: #e6d6ff;
+    background-color: #19161f;
+    pointer-events: none;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: -7px;
+      left: 50%;
+      width: 12px;
+      height: 12px;
+      border-top: 1px solid #554b65;
+      border-left: 1px solid #554b65;
+      background-color: #19161f;
+      transform: translateX(-50%) rotate(45deg);
+    }
   }
 }
 

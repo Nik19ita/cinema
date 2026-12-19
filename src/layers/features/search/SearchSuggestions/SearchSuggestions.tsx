@@ -1,7 +1,7 @@
 import { requests } from "@/api/request";
 import useApiQuery from "@/api/tanstack/useApiQuery";
 import { IFilm } from "@/layers/entities/movie";
-import { Spinner } from "@/layers/ui-kit";
+import { Spinner, Typography } from "@/layers/ui-kit";
 import { SearchSuggestionCard } from "../SearchSuggestionCard";
 import "./SearchSuggestions.scss";
 
@@ -20,11 +20,21 @@ const SearchSuggestions = ({ search }: SearchSuggestionsProps) => {
       {isFetching ? (
         <Spinner />
       ) : isError ? (
-        <p className="search-suggestions__not-found">
+        <Typography
+          tag="p"
+          variant="message"
+          className="search-suggestions__not-found"
+        >
           Не удалось загрузить фильмы
-        </p>
+        </Typography>
       ) : isSuccess && data.length === 0 ? (
-        <p className="search-suggestions__not-found">Ничего не найдено</p>
+        <Typography
+          tag="p"
+          variant="message"
+          className="search-suggestions__not-found"
+        >
+          Ничего не найдено
+        </Typography>
       ) : isSuccess && Array.isArray(data) ? (
         data
           .slice(0, 5)

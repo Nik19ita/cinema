@@ -1,4 +1,5 @@
 import { FC } from "react";
+import clsx from "clsx";
 import { MovieCard } from "../MovieCard";
 import type { IFilm } from "../types";
 import "./MovieCardList.scss";
@@ -16,7 +17,7 @@ const MovieCardList: FC<MovieCardListProps> = ({
   className = "",
 }) => {
   return (
-    <div className={`movie-card-list ${className}`.trim()}>
+    <div className={clsx("movie-card-list", className)}>
       <div className="movie-card-list__content">
         {list.slice(0, countCard).map((film) => {
           return (

@@ -56,8 +56,6 @@
 
   &__loading-text {
     margin: 0;
-    font-size: 20px;
-    line-height: 28px;
   }
 
   &__retry {
@@ -76,18 +74,12 @@
   &__h1 {
     width: 600px;
     margin-bottom: 16px;
-    font-size: 48px;
-    font-weight: 700;
-    line-height: 56px;
     color: $color-white;
   }
 
   &__paragraf {
     width: 600px;
     margin-bottom: 60px;
-    font-size: 24px;
-    font-weight: 400;
-    line-height: 32px;
     color: $color-white-07;
   }
 
@@ -147,6 +139,10 @@
   display: none;
 }
 
+.movie-hero__description {
+  margin-bottom: 16px;
+}
+
 @media (max-width: 767px) {
   .movie-hero--fixed {
     .movie-hero__movie-metadata,
@@ -155,13 +151,7 @@
     }
 
     .movie-hero__h1 {
-      font-size: 32px;
-      line-height: 40px;
-    }
-
-    .movie-hero__paragraf {
-      font-size: 20px;
-      line-height: 28px;
+      max-width: 100%;
     }
   }
 }

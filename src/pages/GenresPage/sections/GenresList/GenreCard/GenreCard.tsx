@@ -1,5 +1,6 @@
 import { FC } from "react";
 import { Link } from "react-router-dom";
+import { Typography } from "@/layers/ui-kit";
 import actionImage from "@/assets/img/genres/action.png";
 import comedyImage from "@/assets/img/genres/comedy.png";
 import crimeImage from "@/assets/img/genres/crime.png";
@@ -44,7 +45,9 @@ const GenreCard: FC<IGenreCard> = ({ genreNameEng, genreNameRus }) => {
           />
         </div>
       )}
-      <div className="genre-card__name">{genreNameRus}</div>
+      <Typography tag="h3" variant="card-title" className="genre-card__name">
+        {genreNameRus}
+      </Typography>
     </Link>
   );
 };

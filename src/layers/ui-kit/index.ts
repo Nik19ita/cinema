@@ -9,3 +9,9 @@ export type { InputProps } from "./Input";
 export { Loader } from "./Loader";
 export type { LoaderProps } from "./Loader";
 export { Spinner } from "./Spinner";
+export { Typography } from "./Typography";
+export type {
+  TypographyProps,
+  TypographyTag,
+  TypographyVariantByTag,
+} from "./Typography";

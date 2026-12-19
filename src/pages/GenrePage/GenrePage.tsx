@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { Button } from "@/layers/ui-kit";
+import { Button, Typography } from "@/layers/ui-kit";
 import ArrowBack from "@/assets/img/arrowBack.svg?react";
 import { MovieCardList } from "@/layers/entities/movie";
 import { requests } from "@/api/request";
@@ -22,14 +22,19 @@ const GenrePage = () => {
 
   return (
     <section className="genre">
-      <Button
-        variant="unstyled"
-        className="button-back"
-        onClick={() => navigate(-1)}
-      >
-        <ArrowBack className="button-back__arrow-back" />
-        <h2 className="button-back__h2">{genreNameRus}</h2>
-      </Button>
+      <div className="button-back">
+        <Button
+          variant="unstyled"
+          className="button-back__button"
+          aria-label="Назад"
+          onClick={() => navigate(-1)}
+        >
+          <ArrowBack className="button-back__arrow-back" />
+          <Typography tag="h3" variant="card-title" className="button-back__h2">
+            {genreNameRus}
+          </Typography>
+        </Button>
+      </div>
       {isSuccess && (
         <>
           <MovieCardList

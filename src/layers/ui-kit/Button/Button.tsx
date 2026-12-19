@@ -1,6 +1,8 @@
 import type { ComponentPropsWithoutRef, ElementType, MouseEvent } from "react";
+import clsx from "clsx";
 import { Loader } from "../Loader";
 import type { ButtonProps } from "./types";
+import { Typography } from "../Typography";
 import "./Button.scss";
 
 const Button = <T extends ElementType = "button">({
@@ -15,24 +17,31 @@ const Button = <T extends ElementType = "button">({
   ...props
 }: ButtonProps<T>) => {
   const isDisabled = disabled || isLoading;
-  const classes = [
+  const classes = clsx(
     "ui-button",
     `ui-button--${variant}`,
     ["primary", "secondary"].includes(variant) && "button-purple",
     variant === "ghost" && "button-transparent",
     fullWidth && "ui-button--full-width",
     className,
-  ]
-    .filter(Boolean)
-    .join(" ");
+  );
+
+  const buttonChildren =
+    typeof children === "string" || typeof children === "number" ? (
+      <Typography tag="span" variant="button">
+        {children}
+      </Typography>
+    ) : (
+      children
+    );
 
   const content = isLoading ? (
     <>
-      <span className="ui-button__loading-label">{children}</span>
+      <span className="ui-button__loading-label">{buttonChildren}</span>
       {loadingIndicator ?? <Loader />}
     </>
   ) : (
-    children
+    buttonChildren
   );
 
   if (as && as !== "button") {

@@ -1,7 +1,7 @@
 import { useParams } from "react-router-dom";
 import { requests } from "@/api/request";
 import { MovieHero } from "@/layers/widgets/movie-hero";
-import { Button } from "@/layers/ui-kit";
+import { Button, Typography } from "@/layers/ui-kit";
 import useApiQuery from "@/api/tanstack/useApiQuery";
 import { isFilm } from "@/layers/entities/movie";
 import { IFilm } from "@/layers/entities/movie";
@@ -28,7 +28,9 @@ const AboutFilmPage = () => {
   if (isError || (isSuccess && !isFilm(data))) {
     return (
       <main className="about-film-state" role="alert">
-        <p>Не удалось загрузить фильм. Попробуйте ещё раз.</p>
+        <Typography tag="p" variant="message">
+          Не удалось загрузить фильм. Попробуйте ещё раз.
+        </Typography>
         <Button
           type="button"
           onClick={() => void refetch()}
@@ -42,7 +44,9 @@ const AboutFilmPage = () => {
 
   return (
     <main className="about-film-state" role="status">
-      Загружаем фильм…
+      <Typography tag="span" variant="caption">
+        Загружаем фильм…
+      </Typography>
     </main>
   );
 };

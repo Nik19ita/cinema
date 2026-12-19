@@ -1,4 +1,6 @@
 import type { ErrorMessageProps } from "./types";
+import clsx from "clsx";
+import { Typography } from "../Typography";
 import "./ErrorMessage.scss";
 
 const ErrorMessage = ({
@@ -9,8 +11,14 @@ const ErrorMessage = ({
   if (!message) return null;
 
   return (
-    <span role="alert" {...props} className={`ui-error-message ${className}`}>
-      {message}
+    <span
+      role="alert"
+      {...props}
+      className={clsx("ui-error-message", className)}
+    >
+      <Typography tag="span" variant="caption">
+        {message}
+      </Typography>
     </span>
   );
 };

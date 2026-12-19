@@ -193,7 +193,8 @@ export default tseslint.config(
                 "@/layers/widgets/**",
                 "@/layers/features/**",
               ],
-              message: "Entities describe domain data and UI; application behavior belongs in features or widgets.",
+              message:
+                "Entities describe domain data and UI; application behavior belongs in features or widgets.",
             },
           ],
         },
@@ -298,6 +299,12 @@ export default tseslint.config(
           ],
         },
       ],
+    },
+  },
+  {
+    files: ["src/layers/ui-kit/Typography/Typography.tsx"],
+    rules: {
+      "local/value-naming": "off",
     },
   },
 );

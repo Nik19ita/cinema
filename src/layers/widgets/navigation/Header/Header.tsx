@@ -1,10 +1,11 @@
 /// <reference types="vite-plugin-svgr/client" />
 import { useEffect, useState } from "react";
+import clsx from "clsx";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import Logo from "@/assets/img/cinema.svg?react";
 import { AccountEntry } from "@/layers/features/auth";
 import { MovieSearch } from "@/layers/features/search";
-import { Button } from "@/layers/ui-kit";
+import { Button, Typography } from "@/layers/ui-kit";
 import "./Header.scss";
 
 const Header = () => {
@@ -42,7 +43,10 @@ const Header = () => {
         )}
         <nav
           id="mobile-navigation"
-          className={`header__navigation${menuOpen ? " header__navigation--open" : ""}`}
+          className={clsx(
+            "header__navigation",
+            menuOpen && "header__navigation--open",
+          )}
           aria-label="Основное меню"
         >
           <NavLink
@@ -50,17 +54,21 @@ const Header = () => {
             className="header__link"
             onClick={() => setMenuOpen(false)}
           >
-            Главная
+            <Typography tag="p" variant="nav-menu">
+              Главная
+            </Typography>
           </NavLink>
           <NavLink
             to="/genres"
             className="header__link"
             onClick={() => setMenuOpen(false)}
           >
-            Жанры
+            <Typography tag="p" variant="nav-menu">
+              Жанры
+            </Typography>
           </NavLink>
           <div className="header__mobile-account">
-            <AccountEntry mobileMenu />
+            <AccountEntry />
           </div>
         </nav>
 

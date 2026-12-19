@@ -7,8 +7,8 @@
 src/
   App.tsx                    # маршруты и общий каркас
   layers/
-    ui-kit/                # Button, Input, ErrorMessage, Loader, Spinner,
-                            # ImageWithFallback
+    ui-kit/                # Button, Input, Typography, ErrorMessage,
+                            # Loader, Spinner, ImageWithFallback
     entities/
       movie/                # MovieCard, MovieCardList, MovieMetadata, isFilm
     features/
@@ -34,6 +34,32 @@ src/
   получают данные и обработчики через props; не обращаются к API, Redux или
   роутеру. Их типы пропсов лежат в соседних `types.ts` и экспортируются через
   `index.ts`.
+  `Typography` — обязательный компонент для видимого текста приложения.
+  Компонент принимает `tag` (`h1`, `h2`, `h3`, `span` или `p`) и вариант,
+  который доступен только для выбранного тега:
+
+  - `h1`: `hero-title`
+  - `h2`: `page-title`, `section-title`
+  - `h3`: `card-title`, `profile-title`
+  - `span`: `metadata`, `label`, `caption`, `button`
+  - `p`: `description`, `body`, `nav-menu`, `message`
+
+  Классы формируются по шаблону `typography--{tag}-{variant}`. Размеры
+  адаптируются для мобильных экранов
+  (до 650 px), планшетов (650–1023 px) и широких экранов. Текст кнопок
+  оформляется как `span` с вариантом `button`; поле `Input` использует стиль
+  `p` с вариантом `body`.
+
+```tsx
+<Typography tag="p" variant="description">
+  Описание фильма
+</Typography>
+
+<Typography tag="p" variant="nav-menu">
+  Главная
+</Typography>
+```
+
 - `entities/movie` содержит карточку, список, метаданные и проверку данных
   фильма `isFilm`, а также общий тип `IFilm`. Здесь нет запросов и состояния приложения.
 - `features` содержит действия пользователя. `auth` отвечает за вход,

@@ -1,4 +1,5 @@
 import { FC, useState } from "react";
+import clsx from "clsx";
 import { Link } from "react-router-dom";
 import { requests } from "@/api/request";
 import useApiQuery from "@/api/tanstack/useApiQuery";
@@ -8,7 +9,7 @@ import backdropPlaceholder from "@/assets/img/backdrop-placeholder.svg";
 import { FavoriteButton } from "@/layers/features/favorite-movie";
 import { TrailerButton } from "@/layers/features/watch-trailer";
 import { MovieMetadata, isFilm } from "@/layers/entities/movie";
-import { Button, Spinner } from "@/layers/ui-kit";
+import { Button, Spinner, Typography } from "@/layers/ui-kit";
 import MovieHeroLoading from "./MovieHeroLoading";
 import MovieHeroDescription from "./MovieHeroDescription";
 import "./MovieHero.scss";
@@ -28,13 +29,12 @@ const MovieHero: FC<MovieHeroProps> = ({ movieId }) => {
   const imageKey = JSON.stringify([data?.id, data?.backdropUrl]);
   const isLoading =
     !movieId && (isFetching || (!!data && readyImage !== imageKey));
-  const className = [
+  const className = clsx(
     "movie-hero",
     !movieId && "movie-hero--fixed",
+    movieId && "movie-hero--detail",
     isLoading && "movie-hero--loading",
-  ]
-    .filter(Boolean)
-    .join(" ");
+  );
 
   if (isFilm(data)) {
     const {
@@ -78,11 +78,12 @@ const MovieHero: FC<MovieHeroProps> = ({ movieId }) => {
             runtime={runtime}
             large="big-rating"
           />
-          <h1 className="movie-hero__h1">{title}</h1>
-          <MovieHeroDescription key={imageKey} plot={plot ?? ""} />
+          <Typography tag="h1" variant="hero-title" className="movie-hero__h1">
+            {title}
+          </Typography>
+          <MovieHeroDescription plot={plot ?? ""} expandable={!movieId} />
           <div className="movie-hero__block-buttons">
             {trailerYouTubeId && <TrailerButton videoId={trailerYouTubeId} />}
-
             {!movieId && (
               <Button as={Link} to={`/movie/${id}`} variant="secondary">
                 О фильме
@@ -90,7 +91,6 @@ const MovieHero: FC<MovieHeroProps> = ({ movieId }) => {
             )}
 
             <FavoriteButton id={id} />
-
             {!movieId && (
               <Button
                 variant="icon"

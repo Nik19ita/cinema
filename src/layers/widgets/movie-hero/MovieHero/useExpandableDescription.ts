@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 
 const useExpandableDescription = (plot: string) => {
-  const descriptionRef = useRef<HTMLParagraphElement>(null);
+  const descriptionRef = useRef<HTMLDivElement>(null);
   const [descriptionExpanded, setDescriptionExpanded] = useState(false);
   const [descriptionOverflow, setDescriptionOverflow] = useState(false);
 
   useEffect(() => {
     setDescriptionExpanded(false);
-    const description = descriptionRef.current;
+    const description = descriptionRef.current?.querySelector("p") ?? null;
     if (!description) return;
     const measure = () =>
       setDescriptionOverflow(
@@ -20,7 +20,8 @@ const useExpandableDescription = (plot: string) => {
 
   useEffect(() => {
     if (!descriptionExpanded && descriptionRef.current) {
-      const description = descriptionRef.current;
+      const description = descriptionRef.current.querySelector("p");
+      if (!description) return;
       setDescriptionOverflow(
         description.scrollHeight > description.clientHeight + 1,
       );

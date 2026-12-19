@@ -1,4 +1,5 @@
 import { FC } from "react";
+import clsx from "clsx";
 import { useAppDispatch } from "@/store/hooks";
 import { isOpenModal } from "@/store/slice";
 import { Button } from "@/layers/ui-kit";
@@ -14,7 +15,7 @@ const OpenSignInButton: FC<OpenSignInButtonProps> = ({ className }) => {
   return (
     <Button
       variant="unstyled"
-      className={`open-sign-in-button ${className ?? ""}`}
+      className={clsx("open-sign-in-button", className)}
       onClick={() => dispatch(isOpenModal(true))}
     >
       Личный кабинет

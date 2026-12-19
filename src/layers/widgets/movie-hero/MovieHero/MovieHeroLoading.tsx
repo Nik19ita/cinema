@@ -1,4 +1,4 @@
-import { Button } from "@/layers/ui-kit";
+import { Button, Typography } from "@/layers/ui-kit";
 
 interface MovieHeroLoadingProps {
   hasError?: boolean;
@@ -10,12 +10,14 @@ const MovieHeroLoading = ({
   onRetry,
 }: MovieHeroLoadingProps) => (
   <div className="movie-hero__loading">
-    {!hasError && (
-      <span className="movie-hero__loading-spinner" aria-hidden="true" />
-    )}
-    <p className="movie-hero__loading-text" role="status">
+    <Typography
+      tag="p"
+      variant="message"
+      className="movie-hero__loading-text"
+      role="status"
+    >
       {hasError ? "Не удалось загрузить фильм" : "Подбираем фильм…"}
-    </p>
+    </Typography>
     {hasError && (
       <Button
         variant="unstyled"

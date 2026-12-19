@@ -1,6 +1,8 @@
 import { FC } from "react";
+import clsx from "clsx";
 import Star from "@/assets/img/star.svg?react";
 import getRatingColor from "./getRatingColor";
+import { Typography } from "@/layers/ui-kit";
 import "./MovieMetadata.scss";
 
 interface MovieMetadataProps {
@@ -25,8 +27,10 @@ const MovieMetadata: FC<MovieMetadataProps> = ({
   const hasRuntime = typeof runtime === "number" && Number.isFinite(runtime);
 
   return (
-    <div className={`movie-metadata ${large} ${className}`}>
-      <span
+    <div className={clsx("movie-metadata", large, className)}>
+      <Typography
+        tag="span"
+        variant="metadata"
         className="rating"
         style={
           hasRating
@@ -36,14 +40,24 @@ const MovieMetadata: FC<MovieMetadataProps> = ({
       >
         <Star />
         {hasRating ? tmdbRating.toFixed(1) : "—"}
-      </span>
+      </Typography>
 
-      {releaseYear && <span>{releaseYear}</span>}
+      {releaseYear && (
+        <Typography tag="span" variant="metadata">
+          {releaseYear}
+        </Typography>
+      )}
 
-      {genres?.[0] && <span>{genres[0]}</span>}
+      {genres?.[0] && (
+        <Typography tag="span" variant="metadata">
+          {genres[0]}
+        </Typography>
+      )}
 
       {hasRuntime && (
-        <span>{`${Math.floor(runtime / 60)} ч ${runtime % 60} мин`}</span>
+        <Typography tag="span" variant="metadata">
+          {`${Math.floor(runtime / 60)} ч ${runtime % 60} мин`}
+        </Typography>
       )}
     </div>
   );

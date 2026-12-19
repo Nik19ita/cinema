@@ -1,0 +1,133 @@
+.typography {
+  margin: 0;
+  font-family: inherit;
+  color: inherit;
+}
+
+.typography--h1-hero-title {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 56px;
+}
+
+.typography--h2-page-title {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 48px;
+}
+
+.typography--h2-section-title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+}
+
+.typography--h3-card-title,
+.typography--h3-profile-title {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+}
+
+.typography--span-metadata {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.typography--span-label {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.typography--span-caption {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.typography--span-button {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.typography--p-description {
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 32px;
+}
+
+.typography--p-body,
+.typography--p-message {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.typography--p-nav-menu {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+@media (min-width: 1024px) {
+  .typography--p-nav-menu {
+    font-size: 22px;
+    line-height: 28px;
+  }
+}
+
+@media (min-width: 650px) and (max-width: 1023px) {
+  .typography--h1-hero-title,
+  .typography--h2-page-title {
+    font-size: 36px;
+    line-height: 44px;
+  }
+
+  .typography--h2-section-title,
+  .typography--h3-card-title,
+  .typography--h3-profile-title {
+    font-size: 26px;
+    line-height: 32px;
+  }
+
+  .typography--p-description {
+    font-size: 18px;
+    line-height: 26px;
+  }
+}
+
+@media (max-width: 649px) {
+  .typography--h1-hero-title,
+  .typography--h2-page-title {
+    font-size: clamp(22px, 6vw, 28px);
+    line-height: 1.15;
+  }
+
+  .typography--h2-section-title,
+  .typography--h3-card-title,
+  .typography--h3-profile-title {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .typography--span-metadata,
+  .typography--span-label,
+  .typography--span-caption {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .typography--span-button {
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .typography--p-description,
+  .typography--p-body,
+  .typography--p-message {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}

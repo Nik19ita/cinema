@@ -5,9 +5,13 @@
   margin-left: auto;
 }
 
+.account-entry .user.active::before {
+  display: none;
+  content: none;
+}
+
 .user {
   position: relative;
-  font-size: 24px;
   color: $color-white;
   border: none;
   background-color: inherit;

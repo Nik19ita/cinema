@@ -1,6 +1,6 @@
 import { useAppDispatch } from "@/store/hooks";
 import { changeModal } from "@/store/slice";
-import { Button } from "@/layers/ui-kit";
+import { Button, Typography } from "@/layers/ui-kit";
 import "./RegistrationSuccess.scss";
 
 const RegistrationSuccess = () => {
@@ -8,9 +8,13 @@ const RegistrationSuccess = () => {
 
   return (
     <div className="success">
-      <h2 className="success__h2">Регистрация завершена</h2>
+      <Typography tag="h2" variant="section-title" className="success__h2">
+        Регистрация завершена
+      </Typography>
 
-      <p className="success__p">Используйте вашу электронную почту для входа</p>
+      <Typography tag="p" variant="body" className="success__p">
+        Используйте вашу электронную почту для входа
+      </Typography>
 
       <Button
         className="button-center"

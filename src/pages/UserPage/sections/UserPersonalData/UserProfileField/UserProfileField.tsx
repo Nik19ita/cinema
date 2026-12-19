@@ -1,5 +1,7 @@
 import { FC } from "react";
+import clsx from "clsx";
 import Email from "@/assets/img/email.svg?react";
+import { Typography } from "@/layers/ui-kit";
 import "./UserProfileField.scss";
 
 interface UserProfileFieldProps {
@@ -14,11 +16,13 @@ const UserProfileField: FC<UserProfileFieldProps> = ({
   className,
 }) => {
   return (
-    <div className={`user-profile-field ${className}`}>
+    <div className={clsx("user-profile-field", className)}>
       {className === "component-1" && (
         <div className="user-profile-field__circle">
-          {text.split(" ")[0].split("")[0]}
-          {text.split(" ")[1].split("")[0]}
+          <Typography tag="span" variant="label">
+            {text.split(" ")[0].split("")[0]}
+            {text.split(" ")[1].split("")[0]}
+          </Typography>
         </div>
       )}
 
@@ -28,8 +32,20 @@ const UserProfileField: FC<UserProfileFieldProps> = ({
         </div>
       )}
       <div className="user-profile-field__content">
-        <span className="user-profile-field__params">{params}</span>
-        <p className="user-profile-field__text">{text}</p>
+        <Typography
+          tag="span"
+          variant="caption"
+          className="user-profile-field__params"
+        >
+          {params}
+        </Typography>
+        <Typography
+          tag="h3"
+          variant="profile-title"
+          className="user-profile-field__text"
+        >
+          {text}
+        </Typography>
       </div>
     </div>
   );

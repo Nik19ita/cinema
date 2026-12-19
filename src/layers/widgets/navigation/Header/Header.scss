@@ -41,12 +41,19 @@
     position: relative;
     text-decoration: none;
     color: $color-white;
-    font-size: 24px;
   }
 
   @media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
     &__link:hover {
       color: $color-purple-hover;
     }
+  }
+}
+
+@media (min-width: 1401px) {
+  .header__link,
+  .header > .account-entry .typography--p-nav-menu,
+  .header > .account-entry .open-sign-in-button {
+    font-size: 26px;
   }
 }

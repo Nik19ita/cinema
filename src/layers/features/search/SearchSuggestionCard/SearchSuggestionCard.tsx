@@ -2,7 +2,7 @@ import { FC } from "react";
 import { Link } from "react-router-dom";
 import posterPlaceholder from "@/assets/img/poster-placeholder.svg";
 import { IFilm } from "@/layers/entities/movie";
-import { ImageWithFallback } from "@/layers/ui-kit";
+import { ImageWithFallback, Typography } from "@/layers/ui-kit";
 import { MovieMetadata } from "@/layers/entities/movie";
 import "./SearchSuggestionCard.scss";
 
@@ -33,7 +33,13 @@ const SearchSuggestionCard: FC<SearchSuggestionCardProps> = ({ film }) => {
           className="search-suggestion-card__movie-metadata"
           large="small-rating"
         />
-        <h2 className="search-suggestion-card__title">{film.title}</h2>
+        <Typography
+          tag="span"
+          variant="label"
+          className="search-suggestion-card__title"
+        >
+          {film.title}
+        </Typography>
       </div>
     </Link>
   );

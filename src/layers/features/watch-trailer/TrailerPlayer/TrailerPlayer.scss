@@ -32,7 +32,9 @@
     cursor: pointer;
     border-radius: 50%;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
 
     @media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
       &:hover {
@@ -43,15 +45,27 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 1023px) {
+  .trailer-player__container {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
   .trailer-player__content {
     width: 100%;
-    height: auto;
+    height: 100%;
     aspect-ratio: 16 / 9;
   }
 
   .trailer-player__close {
     right: 0;
     display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .trailer-player__container {
+    padding-right: 10px;
+    padding-left: 10px;
   }
 }

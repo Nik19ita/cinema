@@ -3,7 +3,7 @@ import { useAppSelector } from "@/store/hooks";
 import useFavoriteMovie from "./useFavoriteMovie";
 import Like from "@/assets/img/like.svg?react";
 import AsLike from "@/assets/img/aslike.svg?react";
-import { Button, Spinner } from "@/layers/ui-kit";
+import { Button, Spinner, Typography } from "@/layers/ui-kit";
 import "./FavoriteButton.scss";
 
 interface ButtonLikeProps {
@@ -40,7 +40,9 @@ const FavoriteButton = ({ id }: ButtonLikeProps) => {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2, ease: "linear" }}
           >
-            Войдите в профиль
+            <Typography tag="span" variant="label">
+              Войдите в профиль
+            </Typography>
           </motion.div>
         )}
       </AnimatePresence>

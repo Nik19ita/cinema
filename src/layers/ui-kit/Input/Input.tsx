@@ -1,5 +1,7 @@
 import { forwardRef } from "react";
+import clsx from "clsx";
 import type { InputProps } from "./types";
+import "../Typography/Typography.scss";
 import "./Input.scss";
 
 const Input = forwardRef<HTMLInputElement, InputProps>(
@@ -16,12 +18,21 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
   ) => {
     return (
       <div
-        className={`ui-input-control ui-input-control--${variant} ${containerClassName}`}
+        className={clsx(
+          "ui-input-control",
+          `ui-input-control--${variant}`,
+          containerClassName,
+        )}
       >
         <input
           {...props}
           ref={ref}
-          className={`ui-input ${className}`}
+          className={clsx(
+            "ui-input",
+            "typography",
+            "typography--p-body",
+            className,
+          )}
           aria-invalid={error || props["aria-invalid"] || undefined}
         />
         {icon && (
