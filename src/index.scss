@@ -62,6 +62,13 @@ body {
   margin: 0 auto;
 }
 
+a {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  -webkit-text-stroke: 0;
+}
+
 a,
 button {
   cursor: pointer;

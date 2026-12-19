@@ -7,7 +7,11 @@ import { OpenSignInButton } from "../OpenSignInButton";
 import { Loader, Typography } from "@/layers/ui-kit";
 import "./AccountEntry.scss";
 
-const AccountEntry = () => {
+type AccountEntryProps = {
+  mobileMenu?: boolean;
+};
+
+const AccountEntry = ({ mobileMenu = false }: AccountEntryProps) => {
   const { pathname } = useLocation();
   const onAccountPage =
     pathname === "/user-favorites" || pathname === "/user-personal-data";
@@ -23,7 +27,11 @@ const AccountEntry = () => {
         <Loader />
       ) : isSuccess ? (
         <NavLink
-          className={clsx("user", onAccountPage && "active")}
+          className={clsx(
+            "user",
+            mobileMenu && "header__link",
+            onAccountPage && "active",
+          )}
           to="/user-favorites"
         >
           <Typography tag="p" variant="nav-menu">

@@ -6,7 +6,7 @@
   bottom: 0;
   overflow-y: auto;
   overscroll-behavior-y: contain;
-  background-color: $background-color-popup;
+  background-color: transparent;
   z-index: 100;
 
   &__container {
@@ -15,7 +15,6 @@
     margin: 0 auto;
     padding: 200px 24px 24px;
     box-sizing: border-box;
-    background-color: $color-black;
   }
 
   &__content {

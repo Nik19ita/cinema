@@ -68,7 +68,7 @@ const Header = () => {
             </Typography>
           </NavLink>
           <div className="header__mobile-account">
-            <AccountEntry />
+            <AccountEntry mobileMenu />
           </div>
         </nav>
 
