@@ -5,6 +5,10 @@
   margin-left: auto;
 }
 
+.account-entry .user {
+  width: 100%;
+}
+
 .account-entry .user.active::before {
   display: none;
   content: none;

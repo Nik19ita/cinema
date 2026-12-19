@@ -65,3 +65,6 @@ layout-mobile.png
 *.sw?
 
 *storybook.log
+
+# Local agent instructions
+AGENTS.md

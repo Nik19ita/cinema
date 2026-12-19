@@ -60,6 +60,8 @@
 
     &__mobile-account {
       display: block;
+      width: calc(100% + 16px);
+      margin: 0 -8px;
       padding: 0;
 
       .account-entry {
@@ -391,6 +393,8 @@
 
   .header__mobile-account {
     display: block;
+    width: calc(100% + 16px);
+    margin: 0 -8px;
     padding: 0;
 
     .account-entry {

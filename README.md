@@ -1,38 +1,14 @@
 # Cinema
 
-Сайт о фильмах на React, TypeScript и Vite. В приложении есть главная страница, каталог жанров, страницы жанра и фильма, поиск по названию, авторизация и личный кабинет с избранными фильмами.
+Cinema is a **React 18** and **TypeScript** web application for discovering movies.
+It provides a home page with popular films, genre browsing, movie details,
+title search, trailers, user authentication, personal data, and a favorites
+list.
 
-## Запуск
+The project is built with **Vite** and uses **React Router**, **Redux Toolkit**,
+**TanStack Query**, **React Hook Form**, **Zod**, **Framer Motion**, and **Sass**.
+Movie data is loaded from
+the configured Cinema Guide API.
 
-Требуется Node.js и npm.
-
-```sh
-npm ci
-```
-
-Скопируйте `.env.example` в `.env` и задайте `VITE_API_BASE_URL` — адрес API без завершающего `/`. Затем запустите приложение:
-
-```sh
-npm run dev
-```
-
-## Команды
-
-| Команда | Назначение |
-| --- | --- |
-| `npm run dev` | Локальный сервер Vite |
-| `npm run build` | Сборка для публикации в `dist/` |
-| `npm run preview` | Просмотр собранного приложения |
-| `npm run lint` | Проверка ESLint |
-| `npm test` | Тесты API и вспомогательных функций |
-| `npm run test:e2e` | Тесты интерфейса Playwright |
-
-Для первого запуска тестов Playwright установите Chromium: `npx playwright install chromium`.
-
-## Документация
-
-- [API и обработка запросов](Docs/api_requests.md)
-- [Слои, компоненты и страницы](Docs/components.md)
-- [Тестирование](Docs/testing.md)
-
-Правила работы с кодом и актуальный контекст для помощников находятся в [AGENTS.md](AGENTS.md). При изменении архитектуры или команд обновляйте соответствующую страницу в `Docs/` и `AGENTS.md`.
+Project documentation is available in [`docs/`](docs/), including the API,
+application layers, components, and testing guides.
