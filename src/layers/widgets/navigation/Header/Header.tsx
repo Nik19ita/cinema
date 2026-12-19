@@ -26,7 +26,7 @@ const Header = () => {
   }, [menuOpen]);
 
   return (
-    <header className="header">
+    <header className={clsx("header", menuOpen && "header--menu-open")}>
       <Link to="/" className="header__logo">
         <Logo className="logo" />
       </Link>
@@ -68,7 +68,7 @@ const Header = () => {
             </Typography>
           </NavLink>
           <div className="header__mobile-account">
-            <AccountEntry mobileMenu />
+            <AccountEntry mobileMenu onSignInClick={() => setMenuOpen(false)} />
           </div>
         </nav>
 

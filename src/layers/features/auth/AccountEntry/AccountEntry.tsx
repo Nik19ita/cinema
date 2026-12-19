@@ -9,9 +9,13 @@ import "./AccountEntry.scss";
 
 type AccountEntryProps = {
   mobileMenu?: boolean;
+  onSignInClick?: () => void;
 };
 
-const AccountEntry = ({ mobileMenu = false }: AccountEntryProps) => {
+const AccountEntry = ({
+  mobileMenu = false,
+  onSignInClick,
+}: AccountEntryProps) => {
   const { pathname } = useLocation();
   const onAccountPage =
     pathname === "/user-favorites" || pathname === "/user-personal-data";
@@ -39,7 +43,7 @@ const AccountEntry = ({ mobileMenu = false }: AccountEntryProps) => {
           </Typography>
         </NavLink>
       ) : (
-        <OpenSignInButton />
+        <OpenSignInButton onClick={onSignInClick} />
       )}
     </div>
   );

@@ -47,8 +47,8 @@
 }
 
 .typography--span-button {
-  font-size: 18px;
-  font-weight: 700;
+  font-size: 22px;
+  font-weight: 400;
   line-height: 24px;
 }
 
@@ -65,15 +65,34 @@
   line-height: 24px;
 }
 
-.typography--p-nav-menu {
-  width: 100%;
+.typography--p-nav-menu,
+.typography--span-nav-menu {
+  font-family: "Play", sans-serif;
   font-size: 16px;
   font-weight: 400;
   line-height: 24px;
 }
 
+@media (min-width: 1401px) {
+  .typography--p-nav-menu,
+  .typography--span-nav-menu {
+    font-size: 26px;
+    line-height: 32px;
+  }
+}
+
+@media (max-width: 1400px) {
+  .header__navigation .typography--p-nav-menu,
+  .header__mobile-account .typography--p-nav-menu,
+  .header__mobile-account .typography--span-nav-menu {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
 @media (min-width: 1024px) {
-  .typography--p-nav-menu {
+  .typography--p-nav-menu,
+  .typography--span-nav-menu {
     font-size: 22px;
     line-height: 28px;
   }

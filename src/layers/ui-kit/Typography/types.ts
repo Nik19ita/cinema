@@ -6,7 +6,7 @@ export type TypographyVariantByTag = {
   h1: "hero-title";
   h2: "page-title" | "section-title";
   h3: "card-title" | "profile-title";
-  span: "metadata" | "label" | "caption" | "button";
+  span: "metadata" | "label" | "caption" | "button" | "nav-menu";
   p: "description" | "body" | "nav-menu" | "message";
 };
 

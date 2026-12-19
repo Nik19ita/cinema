@@ -15,6 +15,10 @@
       margin-right: 0;
     }
 
+    &--menu-open .search-input-container {
+      z-index: 0;
+    }
+
     &__navigation {
       display: none;
       position: absolute;
@@ -45,27 +49,13 @@
       border: 0;
       background: transparent;
       cursor: default;
+      pointer-events: auto;
+      touch-action: manipulation;
     }
 
     &__navigation .header__link {
       padding: 12px 16px;
       border-radius: 10px;
-    }
-
-    &__navigation .header__link,
-    &__mobile-account .user,
-    &__mobile-account .open-sign-in-button {
-      font-family: "Play", sans-serif !important;
-      font-size: 16px !important;
-      font-weight: 400 !important;
-      line-height: 24px !important;
-    }
-
-    &__navigation .typography--p-nav-menu {
-      font-family: "Play", sans-serif;
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 24px;
     }
 
     &__mobile-account {
@@ -447,6 +437,10 @@
         max-width: none;
       }
 
+      .header--menu-open & {
+        z-index: 0;
+      }
+
       .movie-search {
         height: 44px;
         padding-left: 40px;
@@ -493,6 +487,8 @@
       border: 0;
       background: transparent;
       cursor: default;
+      pointer-events: auto;
+      touch-action: manipulation;
     }
 
     &__navigation .header__link {
